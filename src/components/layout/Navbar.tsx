@@ -8,6 +8,10 @@ import { useLogout } from "@/lib/hooks/useLogout";
 export const Navbar = () => {
   const { data: user, isLoading, error } = useGetProfileQuery();
   const logout = useLogout();
+
+  if (isLoading) return null;
+  if (error) return null;
+
   return (
     <nav className="bg-black text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,8 +49,6 @@ export const Navbar = () => {
               </Link>
             </div>
           )}
-
-          {/* Navigation / Buttons */}
         </div>
       </div>
     </nav>
