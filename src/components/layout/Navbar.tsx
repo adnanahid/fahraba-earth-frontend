@@ -4,13 +4,18 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useGetProfileQuery } from "@/redux/api/authApi";
 import { useLogout } from "@/lib/hooks/useLogout";
+import { usePathname } from "next/navigation";
 
 export const Navbar = () => {
-  const { data: user, isLoading, error } = useGetProfileQuery();
+  const { data: user } = useGetProfileQuery();
   const logout = useLogout();
+  // Add at the top of the component
+  const pathname = usePathname();
 
-  if (isLoading) return null;
-  if (error) return null;
+  // Don't show navbar on login or register pages
+  if (pathname === "/login" || pathname === "/register") {
+    return null;
+  }
 
   return (
     <nav className="bg-black text-white shadow-md">
